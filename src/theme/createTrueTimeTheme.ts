@@ -570,6 +570,8 @@ function buildTheme(name: ThemeName, typeface: Typeface): Theme {
         secondary: colors.darkIconColor,
       },
       action: {
+        // Icons without a color of their own (IconButton, ListItemIcon); MUI's default is a light-mode black
+        active: colors.iconColor,
         hover: colors.hoverColor,
         selected: colors.activeColor,
         disabled: colors.themeColor30,

@@ -67,6 +67,16 @@ describe('VideoTile', () => {
     expect(container.querySelector('video#red5pro-publisher')).toBeInTheDocument();
   });
 
+  it('puts the indicator in the name row, so a long name truncates before it', () => {
+    const { container } = renderWithTheme(
+      <VideoTile stream={null} name="Ada Lovelace" indicator={<span>bars</span>} />,
+    );
+    const label = container.querySelector('[data-tile-name]');
+    const indicator = container.querySelector('[data-tile-indicator]');
+    expect(indicator).toHaveTextContent('bars');
+    expect(label?.parentElement).toBe(indicator?.parentElement);
+  });
+
   it('renders hover actions', () => {
     renderWithTheme(<VideoTile stream={null} name="Ada" actions={<button>Add to Room</button>} />);
     expect(screen.getByRole('button', { name: 'Add to Room' })).toBeInTheDocument();

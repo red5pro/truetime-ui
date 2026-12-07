@@ -35,6 +35,11 @@ export interface VideoTileProps {
   showName?: boolean;
   /** Top-left status (e.g. a StatusBadge). */
   status?: ReactNode;
+  /**
+   * Bottom-right indicator (e.g. connection quality). The name label shrinks to leave room for it,
+   * and it stays above the hover actions' dimming.
+   */
+  indicator?: ReactNode;
   /** Actions revealed on hover or keyboard focus (always visible on touch screens). */
   actions?: ReactNode;
   highlighted?: boolean;
@@ -82,6 +87,7 @@ export function VideoTile({
   fill = false,
   showName = true,
   status,
+  indicator,
   actions,
   highlighted = false,
   tally = null,
@@ -95,6 +101,7 @@ export function VideoTile({
   const text = useUiText();
   const ownMedia = media != null;
   const showVideo = (ownMedia || Boolean(stream)) && videoEnabled;
+  const showNameLabel = showName && Boolean(name?.trim() || !audioEnabled);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -116,10 +123,6 @@ export function VideoTile({
             overflow: 'hidden',
             borderRadius: `${radii.control}px`,
             backgroundColor: colors.surfaceRaised,
-            // Always drawn, so turning it on and off fades instead of snapping
-            outline: `2px solid ${highlighted ? colors.text : 'transparent'}`,
-            outlineOffset: -2,
-            transition: transition('outline-color'),
             ...(fill
               ? { width: '100%', height: '100%' }
               : { width: '100%', aspectRatio: '16 / 9' }),
@@ -129,14 +132,16 @@ export function VideoTile({
             },
             '&:hover [data-tile-actions], &:focus-within [data-tile-actions]': { opacity: 1 },
             '@media (hover: none)': { '& [data-tile-actions]': { opacity: 1 } },
-            // Drawn over the video, which would cover a border on the tile itself
-            // Always there (transparent without a tally) so the ring fades between states
+            // Drawn over the video, which would cover a border on the tile itself. Tally wins over
+            // the speaking highlight. Always there (transparent when off) so the ring fades.
             '&::after': {
               content: '""',
               position: 'absolute',
               inset: 0,
               borderRadius: 'inherit',
-              boxShadow: `inset 0 0 0 3px ${tally ? colors[tally] : 'transparent'}`,
+              boxShadow: `inset 0 0 0 3px ${
+                tally ? colors[tally] : highlighted ? colors.text : 'transparent'
+              }`,
               transition: transition('box-shadow'),
               pointerEvents: 'none',
             },
@@ -260,33 +265,61 @@ export function VideoTile({
         </Box>
       )}
 
-      {showName && (name?.trim() || !audioEnabled) && (
+      {(showNameLabel || indicator) && (
+        // One row, so a long name truncates before the indicator instead of running under it
         <Box
-          data-tile-name
-          sx={(theme) => ({
+          sx={{
             position: 'absolute',
             left: 8,
+            right: 8,
             bottom: 8,
-            maxWidth: 'calc(100% - 16px)',
             display: 'flex',
             alignItems: 'center',
             gap: 0.5,
-            px: 1,
-            py: 0.25,
-            borderRadius: `${radii.control}px`,
-            backgroundColor: alpha(themeColors(theme).monitor, 0.6),
-            color: themeColors(theme).text,
-            fontSize: 13,
-            lineHeight: '20px',
-          })}
+            pointerEvents: 'none',
+          }}
         >
-          {!audioEnabled && <MicOff aria-label={text.microphoneOff} sx={{ fontSize: 16 }} />}
-          <Box
-            component="span"
-            sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-          >
-            {name}
-          </Box>
+          {showNameLabel && (
+            <Box
+              data-tile-name
+              sx={(theme) => ({
+                minWidth: 0,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 0.5,
+                px: 1,
+                py: 0.25,
+                borderRadius: `${radii.control}px`,
+                backgroundColor: alpha(themeColors(theme).monitor, 0.6),
+                color: themeColors(theme).text,
+                fontSize: 13,
+                lineHeight: '20px',
+              })}
+            >
+              {!audioEnabled && <MicOff aria-label={text.microphoneOff} sx={{ fontSize: 16 }} />}
+              <Box
+                component="span"
+                sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+              >
+                {name}
+              </Box>
+            </Box>
+          )}
+          {indicator && (
+            <Box
+              data-tile-indicator
+              sx={{
+                position: 'relative',
+                zIndex: 1,
+                display: 'flex',
+                flexShrink: 0,
+                ml: 'auto',
+                pointerEvents: 'auto',
+              }}
+            >
+              {indicator}
+            </Box>
+          )}
         </Box>
       )}
 
