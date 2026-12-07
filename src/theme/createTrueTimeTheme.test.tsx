@@ -41,6 +41,12 @@ describe('createTrueTimeTheme', () => {
     ).toContain('background-image: none');
   });
 
+  it('colors icon buttons with the palette’s icon color', () => {
+    for (const [name, palette] of Object.entries(palettes)) {
+      expect(createTrueTimeTheme(name).palette.action.active).toBe(palette.iconColor);
+    }
+  });
+
   it('colors menu icons like the menu item’s text', () => {
     const overrides = createTrueTimeTheme('blue').components?.MuiListItemIcon?.styleOverrides;
     expect(overrides?.root).toMatchObject({ color: 'inherit' });
