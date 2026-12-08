@@ -46,6 +46,8 @@ export const typography = {
   body2: { fontSize: 14, lineHeight: 1.2 },
   label: { fontSize: 14 },
   button: { fontSize: 16, fontWeight: fontWeight.medium, lineHeight: '24px' },
+  /** Button size="small": compact actions inside popovers, lists and panels. */
+  buttonSmall: { fontSize: 14, fontWeight: fontWeight.medium, lineHeight: '20px' },
 } as const;
 
 /** MUI spacing unit; `theme.spacing(n)` = n * 8px. */
@@ -63,6 +65,7 @@ export const radii = {
 
 export const controlPadding = {
   button: '10px 16px',
+  buttonSmall: '6px 12px',
   input: '11.5px 20px',
   filledInput: '12px 16px',
 } as const;

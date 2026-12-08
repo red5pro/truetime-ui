@@ -358,6 +358,10 @@ function buildTheme(name: ThemeName, typeface: Typeface): Theme {
             textTransform: 'initial',
             minWidth: 60,
           },
+          sizeSmall: {
+            ...typography.buttonSmall,
+            padding: controlPadding.buttonSmall,
+          },
           containedError: {
             backgroundColor: colors.error,
             borderColor: colors.error,
