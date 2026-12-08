@@ -31,6 +31,9 @@ export interface UiText {
   noDeviceSelected: string;
   /** CaptionsOverlay's live region. */
   captions: string;
+  /** ExpandableText's toggle. */
+  showMore: string;
+  showLess: string;
 }
 
 export const defaultUiText: UiText = {
@@ -54,6 +57,8 @@ export const defaultUiText: UiText = {
   backCamera: 'Back Camera',
   noDeviceSelected: 'No device selected',
   captions: 'Captions',
+  showMore: 'Show more',
+  showLess: 'Show less',
 };
 
 const UiTextContext = createContext<UiText>(defaultUiText);

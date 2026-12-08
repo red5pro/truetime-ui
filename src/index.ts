@@ -155,6 +155,10 @@ export {
   type TruncatedTextProps,
 } from './components/TruncatedText/TruncatedText.js';
 export {
+  ExpandableText,
+  type ExpandableTextProps,
+} from './components/ExpandableText/ExpandableText.js';
+export {
   AudioLevelDots,
   type AudioLevelDotsProps,
 } from './components/AudioLevelDots/AudioLevelDots.js';
