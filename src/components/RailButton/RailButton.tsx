@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Badge from '@mui/material/Badge';
 import ButtonBase, { type ButtonBaseProps } from '@mui/material/ButtonBase';
+import { alpha } from '@mui/material/styles';
 import { radii } from '../../tokens/tokens.js';
 import { focusRingStyle, themeColors } from '../styleUtils.js';
 
@@ -11,6 +12,8 @@ export interface RailButtonProps extends Omit<ButtonBaseProps, 'children'> {
   selected?: boolean;
   /** Count shown on the icon, e.g. unread messages; hidden at 0. */
   badge?: number;
+  /** Floating over video: no background, light icon and label with a shadow to stand out. */
+  overlay?: boolean;
 }
 
 /**
@@ -22,6 +25,7 @@ export function RailButton({
   label,
   selected = false,
   badge,
+  overlay = false,
   sx,
   ...props
 }: RailButtonProps) {
@@ -53,6 +57,16 @@ export function RailButton({
             '&.Mui-focusVisible': focusRingStyle(theme),
             '&.Mui-disabled': { color: colors.disabledText },
             '& svg': { fontSize: 26 },
+            ...(overlay && {
+              color: selected ? colors.info : theme.palette.common.white,
+              fontWeight: 600,
+              filter: `drop-shadow(0 1px 2px ${alpha(theme.palette.common.black, 0.6)})`,
+              '&:hover': {
+                color: selected ? colors.info : theme.palette.common.white,
+                backgroundColor: alpha(theme.palette.common.black, 0.2),
+              },
+              '&.Mui-disabled': { color: alpha(theme.palette.common.white, 0.4) },
+            }),
           };
         },
         ...(Array.isArray(sx) ? sx : [sx]),
