@@ -1,4 +1,4 @@
-import { createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles';
+import { alpha, createTheme, responsiveFontSizes, type Theme } from '@mui/material/styles';
 import {
   broadcastColors,
   palettes,
@@ -12,8 +12,10 @@ import {
   controlPadding,
   disabledOpacity,
   fontFamily,
+  glass,
   motion,
   radii,
+  shadows,
   typography,
   type Typeface,
 } from '../tokens/tokens.js';
@@ -85,7 +87,7 @@ declare module '@mui/material/styles' {
 // third-party widgets rendered inside the app.
 const DISPLAY = `${fontFamily.display} !important`;
 
-function buildTheme(name: ThemeName, typeface: Typeface): Theme {
+function buildTheme(name: ThemeName, typeface: Typeface, glassy: boolean): Theme {
   const colors = palettes[name];
   // Text face: the brand face throughout, or Inter with the brand face kept for headings
   const textFace = typeface === 'interface' ? fontFamily.ui : fontFamily.display;
@@ -190,7 +192,35 @@ function buildTheme(name: ThemeName, typeface: Typeface): Theme {
             backgroundColor: colors.themeColor75,
             // The backdrop fades; the dialog grows in on top of it
             ...enterAnimation({ variant: 'scale' }),
+            // Glass: a translucent surface that blurs the page behind it, solid again for people
+            // who ask for less transparency
+            ...(glassy && {
+              backgroundColor: alpha(colors.themeColor75, glass.surfaceOpacity),
+              backgroundImage: 'none',
+              backdropFilter: `blur(${glass.blur}px) saturate(140%)`,
+              WebkitBackdropFilter: `blur(${glass.blur}px) saturate(140%)`,
+              border: `1px solid ${alpha(colors.themeColor99, 0.12)}`,
+              boxShadow: shadows.glass,
+              '@media (prefers-reduced-transparency: reduce)': {
+                backgroundColor: colors.themeColor75,
+                backdropFilter: 'none',
+                WebkitBackdropFilter: 'none',
+              },
+            }),
           },
+          // Glass: the page behind an open dialog is tinted with the theme's background and blurred
+          ...(glassy && {
+            backdrop: {
+              backgroundColor: alpha(colors.themeColor80, glass.backdropOpacity),
+              backdropFilter: `blur(${glass.backdropBlur}px)`,
+              WebkitBackdropFilter: `blur(${glass.backdropBlur}px)`,
+              '@media (prefers-reduced-transparency: reduce)': {
+                backgroundColor: alpha(colors.themeColor80, 0.85),
+                backdropFilter: 'none',
+                WebkitBackdropFilter: 'none',
+              },
+            },
+          }),
         },
       },
       MuiDialogTitle: {
@@ -597,11 +627,12 @@ function isThemeName(name: string): name is ThemeName {
 
 /**
  * Builds the MUI theme for a TrueTime palette. Unknown names fall back to `black`, matching the
- * Meetings behaviour for runtime-configured theme names.
+ * Meetings behaviour for runtime-configured theme names. `glass` gives dialogs a frosted-glass
+ * surface over a blurred page (off by default: surfaces are flat).
  */
 export function createTrueTimeTheme(
   name: ThemeName | (string & {}) = 'black',
-  { typeface = 'display' }: { typeface?: Typeface } = {},
+  { typeface = 'display', glass = false }: { typeface?: Typeface; glass?: boolean } = {},
 ): Theme {
-  return responsiveFontSizes(buildTheme(isThemeName(name) ? name : 'black', typeface));
+  return responsiveFontSizes(buildTheme(isThemeName(name) ? name : 'black', typeface, glass));
 }

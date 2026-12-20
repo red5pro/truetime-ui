@@ -26,6 +26,7 @@ export {
   borderWidth,
   focusRing,
   shadows,
+  glass,
   motion,
   controlBar,
   disabledOpacity,
