@@ -12,6 +12,8 @@ export interface TrueTimeThemeProviderProps {
   typeface?: Typeface;
   /** Render MUI's CssBaseline with the TrueTime global styles. Defaults to true. */
   baseline?: boolean;
+  /** Frosted-glass dialogs over a blurred page. Defaults to false (flat surfaces). */
+  glass?: boolean;
   children: ReactNode;
 }
 
@@ -19,9 +21,13 @@ export function TrueTimeThemeProvider({
   theme = 'black',
   typeface = 'display',
   baseline = true,
+  glass = false,
   children,
 }: TrueTimeThemeProviderProps) {
-  const muiTheme = useMemo(() => createTrueTimeTheme(theme, { typeface }), [theme, typeface]);
+  const muiTheme = useMemo(
+    () => createTrueTimeTheme(theme, { typeface, glass }),
+    [theme, typeface, glass],
+  );
 
   return (
     <ThemeProvider theme={muiTheme}>

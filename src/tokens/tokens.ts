@@ -90,6 +90,17 @@ export const shadows = {
 } as const;
 
 /**
+ * Frosted-glass modals, for apps that turn on the theme's `glass` option: how opaque the dialog's
+ * surface stays and how much it blurs what's behind it, and the same for the page behind it.
+ */
+export const glass = {
+  surfaceOpacity: 0.72,
+  blur: 24,
+  backdropOpacity: 0.45,
+  backdropBlur: 6,
+} as const;
+
+/**
  * Motion: durations (ms) and easing curves shared by the theme's MUI transitions, the components
  * and the helpers in `truetime-ui`'s motion exports (`transition`, `enterAnimation`, `Reveal`).
  */
