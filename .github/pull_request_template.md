@@ -18,3 +18,4 @@
 - [ ] Accessible: roles/ARIA, keyboard support, visible focus
 - [ ] Test next to the component; new exports are in `src/index.ts` and the README table
 - [ ] `npm test`, `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build` pass
+- [ ] No secrets, internal links, customer names or environment details (public repository)

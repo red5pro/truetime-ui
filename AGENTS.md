@@ -80,3 +80,23 @@ Run build, tests, typecheck and lint before finishing a change. To try a change 
 pushing, rebuild here, then run `npm run ui:sync` in the app (installs this checkout without saving)
 and restart its dev server. After pushing, run `npm update truetime-ui` in each app so its lockfile
 picks up the new commit.
+
+## Commits and pull requests
+
+- Commit subjects: imperative, capitalized, no trailing period, about 72 characters. Maintainers
+  may prefix the ticket key (`TTS-123: Add small button`). One focused change per commit; never
+  stage `dist/`, `coverage/` or `node_modules/`.
+- Open PRs into the current epic branch and fill in the sections of
+  `.github/pull_request_template.md`. One approval and green checks are required; merge with a
+  merge commit. See [CONTRIBUTING.md](CONTRIBUTING.md) for the CI jobs and how to run them
+  locally.
+
+## Security
+
+- Never commit secrets: tokens, credentials, `.env` or `*.local` files. This is a public
+  repository.
+- `sast-gitleaks` scans every PR; a finding blocks the merge. If a secret was committed, tell the
+  team so it is rotated — removing it in a later commit does not remove it from history.
+- `sast-trivy` scans `package-lock.json` including dev dependencies. Fix findings with
+  `npm audit fix` where possible; a baseline entry in `.trivyignore.yaml` needs a `statement`
+  explaining why it is accepted.
