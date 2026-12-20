@@ -90,12 +90,10 @@ export const shadows = {
 } as const;
 
 /**
- * Frosted-glass modals, for apps that turn on the theme's `glass` option: how opaque the dialog's
- * surface stays and how much it blurs what's behind it, and the same for the page behind it.
+ * Glass behind modals, for apps that turn on the theme's `glass` option: how much the page behind
+ * an open dialog is tinted with the theme's background, and how much it's blurred.
  */
 export const glass = {
-  surfaceOpacity: 0.72,
-  blur: 24,
   backdropOpacity: 0.45,
   backdropBlur: 6,
 } as const;

@@ -12,7 +12,7 @@ export interface TrueTimeThemeProviderProps {
   typeface?: Typeface;
   /** Render MUI's CssBaseline with the TrueTime global styles. Defaults to true. */
   baseline?: boolean;
-  /** Frosted-glass dialogs over a blurred page. Defaults to false (flat surfaces). */
+  /** A tinted, blurred page behind open dialogs. Defaults to false (flat surfaces). */
   glass?: boolean;
   children: ReactNode;
 }

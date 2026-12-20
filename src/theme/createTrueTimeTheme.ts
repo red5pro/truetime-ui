@@ -15,7 +15,6 @@ import {
   glass,
   motion,
   radii,
-  shadows,
   typography,
   type Typeface,
 } from '../tokens/tokens.js';
@@ -192,21 +191,9 @@ function buildTheme(name: ThemeName, typeface: Typeface, glassy: boolean): Theme
             backgroundColor: colors.themeColor75,
             // The backdrop fades; the dialog grows in on top of it
             ...enterAnimation({ variant: 'scale' }),
-            // Glass: a translucent surface that blurs the page behind it, solid again for people
-            // who ask for less transparency
-            ...(glassy && {
-              backgroundColor: alpha(colors.themeColor75, glass.surfaceOpacity),
-              backgroundImage: 'none',
-              backdropFilter: `blur(${glass.blur}px) saturate(140%)`,
-              WebkitBackdropFilter: `blur(${glass.blur}px) saturate(140%)`,
-              border: `1px solid ${alpha(colors.themeColor99, 0.12)}`,
-              boxShadow: shadows.glass,
-              '@media (prefers-reduced-transparency: reduce)': {
-                backgroundColor: colors.themeColor75,
-                backdropFilter: 'none',
-                WebkitBackdropFilter: 'none',
-              },
-            }),
+            // Glass: the dialog itself stays solid and crisp; a faint edge sets it apart from the
+            // blurred page behind it
+            ...(glassy && { border: `1px solid ${alpha(colors.themeColor99, 0.12)}` }),
           },
           // Glass: the page behind an open dialog is tinted with the theme's background and blurred
           ...(glassy && {
@@ -627,8 +614,8 @@ function isThemeName(name: string): name is ThemeName {
 
 /**
  * Builds the MUI theme for a TrueTime palette. Unknown names fall back to `black`, matching the
- * Meetings behaviour for runtime-configured theme names. `glass` gives dialogs a frosted-glass
- * surface over a blurred page (off by default: surfaces are flat).
+ * Meetings behaviour for runtime-configured theme names. `glass` tints and blurs the page behind
+ * an open dialog, which stays solid with a faint edge (off by default: surfaces are flat).
  */
 export function createTrueTimeTheme(
   name: ThemeName | (string & {}) = 'black',
